@@ -1,0 +1,49 @@
+                                       ##BACKEND##
+
+#bash
+fastapi
+uvicorn[standard]
+pydantic
+matplotlib
+python-multipart
+
+"""Install in your backend venv:"""
+
+#CSS
+cd backend
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app:app --reload --port 8000
+
+#API will be available at http://localhost:8000
+
+
+                                        ##FRONTEND##
+
+#bash
+npx create-react-app cargo-frontend
+cd cargo-frontend
+# Replace src/App.js with src/App.jsx below (rename extension) and update index imports if needed
+npm install
+npm start
+
+
+                                      ##StartTheAPI(BACKEND)## 
+
+python -m venv .venv
+# activate .venv (platform-specific)
+pip install -r requirements.txt
+
+#bash
+uvicorn app:app --reload --port 8000
+
+                                       ##StartTheAPI(FRONTEND)##
+
+#bash
+npm install
+npm start
+
+Visit http://localhost:3000 — the app will call the backend at http://localhost:8000. If your backend is running somewhere else, change API_BASE in src/App.jsx.
+
+
